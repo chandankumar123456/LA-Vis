@@ -1,0 +1,21 @@
+{
+  "name": "change-of-basis-laboratory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "lint": "eslint src scripts tests playwright.config.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "playwright test",
+    "check": "tsc --noEmit --allowJs --checkJs --target es2022 --module nodenext src/math.js src/foundation-math.js src/studio-math.js src/advanced-math.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "esbuild": "^0.27.0",
+    "eslint": "^9.39.0",
+    "globals": "^16.5.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151e30">
+<title>Change of Basis Laboratory</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="#visualizer" aria-label="Change of Basis Laboratory home"><svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="6" fill="#bbf0dc"/><path d="M9 25h17M9 25V8m0 17L23 11m-5 0h5v5" stroke="#15392e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="25" r="2" fill="#15392e"/></svg><span class="brand-basis">Change of Basis<span class="brand-sub">Laboratory</span></span><span class="brand-foundation">Linear Algebra Laboratory<span class="brand-sub">GATE DA study workspace</span></span></a>
+  <nav aria-label="Main navigation">
+    <a href="#foundation/dashboard" id="foundations-link">Foundations</a>
+    <button data-page="learn">Learn</button><button data-page="visualizer" class="active">Visualizer</button><button data-page="matrix">Matrix Laboratory</button><button data-page="practice">Practice</button>
+  </nav>
+  <div class="header-controls"><button id="reset" title="Reset workspace" aria-label="Reset workspace">↺</button><button id="fullscreen" title="Full screen" aria-label="Full screen">⛶</button><button data-page="settings" id="settings-link" title="Settings" aria-label="Settings">⚙</button></div>
+</header>
+<section id="foundations" aria-label="Linear algebra foundations" hidden></section>
+<main id="basis-legacy">
+  <div class="intro"><div><div class="crumb">Linear algebra <span>›</span> Coordinate systems</div><h1 id="heading">Change of basis</h1><p id="subtitle">Move the basis vectors and watch the coordinates update at the same endpoint.</p></div>
+    <label id="experiment-wrap">Experiment<select id="experiment" aria-label="Experiment"></select></label>
+  </div>
+  <div id="workspace" class="workspace">
+    <aside id="controls" class="panel"></aside>
+    <section class="visual-panel" aria-labelledby="plot-title">
+      <div id="plot-toolbar" class="plot-toolbar">
+        <div class="plot-mode" role="group" aria-label="Visualization mode"><button data-mode="combined">Combined</button><button data-mode="standard">Standard</button><button data-mode="alternate">Alternate</button><button data-mode="compare">Compare</button><button data-mode="3d">3D view</button></div>
+        <div class="zoom-tools"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit" aria-label="Reset camera" title="Reset camera">⌂</button></div>
+      </div>
+      <div id="camera-tools" hidden></div>
+      <div class="chart-legend" id="legend"><span><i class="swatch reference"></i>Reference grid</span><span><i class="swatch alternate"></i>Basis D grid</span><span><i class="swatch vector"></i>Vector v</span><span id="plot-title" class="dimension">ℝ²</span></div>
+      <div id="plots"></div>
+      <div class="chart-status"><span id="inspection">Drag d₁ or d₂ to change the basis. Scroll to zoom.</span><span id="zoom-label">100%</span></div>
+      <section class="timeline" aria-label="Guided animation">
+        <div class="timeline-top"><div><strong>Guided animation</strong><span id="step-count">Ready</span></div><label class="speed">Speed <select id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
+        <p id="step-description">Follow the two paths to the same endpoint.</p>
+        <input id="progress" type="range" min="0" max="8" step=".01" value="8" aria-label="Animation progress">
+        <div class="transport"><button id="restart" aria-label="Restart animation" title="Restart animation">↺</button><button id="prev" aria-label="Previous step">‹</button><button id="play" class="play">▶ Play lesson</button><button id="next" aria-label="Next step">›</button><label class="loop"><input id="loop" type="checkbox"> Loop</label></div>
+      </section>
+    </section>
+    <aside id="readout" class="panel"></aside>
+  </div>
+  <section id="page-content" hidden></section>
+  <footer><span>Change of Basis Laboratory</span><span>GATE DA study workspace · Column-vector convention</span></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
+
